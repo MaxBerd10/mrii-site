@@ -151,8 +151,8 @@
 
 /* Shared, theme-independent ------------------------------------------------ */
 :root {
-  --font-display: 'Sora', 'Source Sans 3', system-ui, sans-serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-display: 'Sora', 'Sora Fallback', var(--stack-source-sans), system-ui, sans-serif;
+  --font-body: var(--stack-source-sans), system-ui, sans-serif;
 
   --radius-sm: 14px;
   --radius-md: 20px;

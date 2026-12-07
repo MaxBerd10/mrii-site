@@ -484,7 +484,13 @@
   /* Long list of cards, each with a hover-video: skip rendering the ones off
      screen so scrolling the roster stays smooth. */
   content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  /* Placeholder height while a card is skipped: close to the measured real height
+     (459px on desktop/tablet grids, ~1.58 x screen width on the one-column phone list),
+     so the list's scroll bar doesn't jump as cards render. */
+  contain-intrinsic-size: auto 460px;
+}
+@media (max-width: 680px) {
+  .doctor-card { contain-intrinsic-size: auto calc(100vw * 1.58); }
 }
 /* The horizontal carousel needs every card measured for its scroll width, so it
    opts out of the deferral. */

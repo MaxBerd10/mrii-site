@@ -33,14 +33,16 @@ test.describe('mobil sahifa tuzilishi', () => {
   for (const route of routes) {
     test(`${route} gorizontal scroll chiqarmaydi`, async ({ page }) => {
       await page.goto(route)
-      await expect(page.locator('body')).toBeVisible()
+      // Inner pages are lazy-loaded: wait for the page's own heading, otherwise the
+      // measurement can run before the content (and any overflow it causes) exists.
+      await expect(page.locator('h1').first()).toBeVisible()
+      await page.waitForTimeout(400)
 
-      const widths = await page.evaluate(() => ({
-        documentWidth: document.documentElement.scrollWidth,
-        viewportWidth: window.innerWidth,
-      }))
+      // The configured viewport (390), not window.innerWidth: on an emulated phone the
+      // browser widens innerWidth to fit overflowing content, which hid a 2px overflow.
+      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
 
-      expect(widths.documentWidth).toBeLessThanOrEqual(widths.viewportWidth)
+      expect(documentWidth).toBeLessThanOrEqual(390)
     })
   }
 })

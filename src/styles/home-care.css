@@ -77,8 +77,8 @@
    *
    * No third face — tabular numerals do that job.
    */
-  --hc-display: 'Manrope', 'Sora', system-ui, sans-serif;
-  --hc-body: 'Source Sans 3', system-ui, sans-serif;
+  --hc-display: var(--stack-manrope), 'Sora', system-ui, sans-serif;
+  --hc-body: var(--stack-source-sans), system-ui, sans-serif;
 
   --hc-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -6313,8 +6313,17 @@ a.hc-card:active {
     .hc-section--voices
   ) {
     content-visibility: auto;
-    contain-intrinsic-size: auto 860px;
+    contain-intrinsic-size: auto 1200px;
   }
+
+  /* The placeholder height of a skipped section must be close to its real height. A single
+     860px guess was 800-1300px short, so the scroll bar grew by ~2700px while scrolling and
+     (iOS Safari has no scroll anchoring) content under the finger jumped. Measured on
+     360-430px phones: these heights hold within ~5% across that range. */
+  .home-care .hc-section--ai { contain-intrinsic-size: auto 1640px; }
+  .home-care .hc-section--compare { contain-intrinsic-size: auto 2150px; }
+  .home-care .hc-section--path { contain-intrinsic-size: auto 1480px; }
+  .home-care .hc-section--services { contain-intrinsic-size: auto 1500px; }
 
   .home-care .hc-section--ai {
     padding-block-start: 28px;

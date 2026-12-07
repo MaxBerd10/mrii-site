@@ -118,7 +118,7 @@ export function CareAi() {
               <img
                 src={AI_CLINIC_PHOTO}
                 alt={t.homeCare.aiPhotoAlt}
-                width={960}
+                width={1800}
                 height={1200}
                 loading="lazy"
                 decoding="async"

@@ -7,7 +7,7 @@
   --dp-border: rgba(11, 31, 51, 0.09);
   --dp-border-strong: rgba(11, 31, 51, 0.14);
   --dp-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display: 'Manrope', 'Sora', system-ui, sans-serif;
+  --font-display: var(--stack-manrope), 'Sora', system-ui, sans-serif;
 }
 
 .doctor-team-section__head {

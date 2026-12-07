@@ -44,7 +44,7 @@ export function ClinicalAiHero({
       </div>
 
       <div className="clinical-ai-hero__visual">
-        <img src={imageSrc} alt={productName} fetchPriority="high" decoding="async" />
+        <img src={imageSrc} alt={productName} width={1672} height={941} fetchPriority="high" decoding="async" />
         <div className="clinical-ai-hero__metric" aria-label={`${metric} ${metricLabel}`}>
           <strong>{metric}</strong>
           <span>{metricLabel}</span>
