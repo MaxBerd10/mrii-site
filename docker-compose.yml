@@ -1,6 +1,10 @@
 services:
   db:
     image: postgres:16-alpine
+    # Come back by themselves after a server reboot or a Docker restart. Without this the
+    # containers stay stopped: the site still opens (static pages) but the admin, forms and
+    # applications are down, and nothing tells anyone.
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-mrii}
       POSTGRES_USER: ${POSTGRES_USER:-mrii}
@@ -16,6 +20,7 @@ services:
 
   web:
     build: ./backend
+    restart: unless-stopped
     ports:
       # Loopback only: nginx proxies to 127.0.0.1:8001. Publishing on 0.0.0.0 would expose
       # the app (plain HTTP, trusted X-Forwarded-* headers) to anyone who bypasses nginx.

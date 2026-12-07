@@ -12,6 +12,14 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 umask 077   # resumes are personal data: readable by the owner only
 mkdir -p "$DEST"
 
+# Both containers must be up. Otherwise `docker compose exec` fails, but the pipe below still
+# leaves a 20-byte "empty" .gz behind that looks like a backup (this happened for 11 days).
+for svc in db web; do
+  [ -n "$(docker compose ps --status running --quiet "$svc")" ] || { echo "BACKUP FAILED: service '$svc' is not running (docker compose up -d)" >&2; exit 1; }
+done
+# Never keep a half-made file: remove this run's outputs if anything below fails.
+trap 'rc=$?; if [ "$rc" -ne 0 ]; then rm -f -- "$DEST/db-$STAMP.sql.gz" "$DEST/media-$STAMP.tar.gz"; fi' EXIT
+
 docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner' | gzip > "$DEST/db-$STAMP.sql.gz"
 docker compose exec -T web tar -C /app -czf - media > "$DEST/media-$STAMP.tar.gz"
 
