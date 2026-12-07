@@ -38,7 +38,15 @@ export default function FooterSection() {
   const copyright = cmsLocalizedText(lang, settings?.copyright, t.footer.copyright)
   const license = cmsLocalizedText(lang, settings?.license, t.footer.license)
   const copy = useCopy('contactCopy', CONTACT_COPY)
-  const footerCols = useComputedCopy('footerNav', (l) => ({ cols: getFooterNav(l) })).cols
+  // The news page is only linked once the clinic has actually published something;
+  // otherwise visitors would land on an empty "no news yet" page.
+  const hasNews = Boolean(home?.news?.length)
+  const footerCols = useComputedCopy('footerNav', (l) => ({ cols: getFooterNav(l) })).cols.map((col) => ({
+    ...col,
+    // Cut to the 5 shown first, then drop the news link: filtering first would pull the
+    // 6th link (Vakansiyalar, already in the last column) up into the gap.
+    links: col.links.slice(0, 5).filter((link) => hasNews || link.href !== '/news'),
+  }))
   const contacts = useContacts()
   const phoneDisplay = contacts.phoneDisplay
   const phoneHref = contacts.phoneTel
