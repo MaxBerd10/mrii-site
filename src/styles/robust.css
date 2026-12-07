@@ -30,3 +30,12 @@
 }
 .list-more__btn:hover { border-color: currentColor; }
 .list-more__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* A very long specialty/category label must not stretch across the whole picture. */
+.doctor-card__badge,
+.news-card__badge {
+  max-width: calc(100% - 28px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
