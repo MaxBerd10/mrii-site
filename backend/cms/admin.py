@@ -928,7 +928,7 @@ class CheckupDirectionAdmin(AutoTranslateAdmin):
     inlines = [CheckupTierInline]
     fieldsets = (
         (None, {
-            'description': 'Check-up paketi: yo‘nalish (masalan «Kardiologiya») va uning 3 ta paketi — Layt, Standart, Premium. Narx va tarkibni pastdan o‘zgartiring.',
+            'description': 'Check-up paketi: yo‘nalish (masalan «Kardiologiya») va uning 3 ta paketi — Layt, Standart, Premium. Narx va tarkibni o‘zgartirish uchun sahifani PASTGA aylantiring: u yerda Layt, Standart va Premium bloklari bor (narx — «Narxi» maydonida, tarkib — «Nimalar kiradi» ro‘yxatida). Oxirida «Saqlash» ni bosing.',
             'fields': ('title_uz', 'title_ru', 'title_en', 'title_kaa', 'slug', 'accent', 'order', 'is_active'),
         }),
     )

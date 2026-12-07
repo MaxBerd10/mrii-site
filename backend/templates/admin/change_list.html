@@ -52,6 +52,13 @@
         </ul>
       {% endblock %}
     </header>
+    {% if cl.opts.model_name == 'priceitem' or cl.opts.model_name == 'pricecategory' or cl.opts.model_name == 'checkupdirection' %}
+      <nav class="m-tabs" aria-label="Narxlar bo‘limlari">
+        {% if perms.cms.view_priceitem or perms.cms.change_priceitem %}<a href="{% url 'admin:cms_priceitem_changelist' %}"{% if cl.opts.model_name == 'priceitem' %} class="is-on" aria-current="page"{% endif %}>Xizmat narxlari</a>{% endif %}
+        {% if perms.cms.view_checkupdirection or perms.cms.change_checkupdirection %}<a href="{% url 'admin:cms_checkupdirection_changelist' %}"{% if cl.opts.model_name == 'checkupdirection' %} class="is-on" aria-current="page"{% endif %}>Check-up paketlari</a>{% endif %}
+        {% if perms.cms.view_pricecategory or perms.cms.change_pricecategory %}<a href="{% url 'admin:cms_pricecategory_changelist' %}"{% if cl.opts.model_name == 'pricecategory' %} class="is-on" aria-current="page"{% endif %}>Narx bo‘limlari</a>{% endif %}
+      </nav>
+    {% endif %}
     {% if cl.formset and cl.formset.errors %}
         <p class="errornote">
         {% blocktranslate count counter=cl.formset.total_error_count %}Iltimos, xatoni tuzating.{% plural %}Iltimos, xatolarni tuzating.{% endblocktranslate %}

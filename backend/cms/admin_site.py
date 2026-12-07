@@ -328,7 +328,7 @@ class MriiAdminSite(HubAdminMixin, AssetAdminMixin, AdminSite):
             tasks = [t for t in (
                 go('Telefon yoki manzilni o‘zgartirish', 'Telefon, Telegram, pochta, xarita — butun saytda almashadi',
                    self._model_urls('sitesettings', True)[1], models.SiteSettings, icon='phone'),
-                go('Narxni o‘zgartirish', 'Xizmat narxlari jadvali', reverse('admin:cms_priceitem_changelist'), models.PriceItem, icon='price'),
+                go('Narxni o‘zgartirish', 'Xizmat narxlari va check-up paketlari', reverse('admin:cms_priceitem_changelist'), models.PriceItem, icon='price'),
                 go('Yangilik qo‘shish', 'Sarlavha, matn, muqova rasmi', add_url('newsarticle'), models.NewsArticle, icon='news'),
                 go('Shifokor qo‘shish yoki tahrirlash', 'Ism, lavozim, toifa, ish tarixi, foto', reverse('admin:cms_doctor_changelist'), models.Doctor, icon='doctor'),
                 go('Bemor sharhlarini tekshirish', 'Yangi sharhlarni saytda ko‘rsatish yoki rad etish',

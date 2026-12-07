@@ -487,3 +487,33 @@ body.m-body .m-top a.m-top__site { margin-left: auto; }
 body.m-body .object-tools a:link, body.m-body .object-tools a:visited, body.m-body .object-tools a { text-transform: none; letter-spacing: 0; font-weight: 700; }
 
 body.m-body .submit-row input, body.m-body .submit-row input.default, body.m-body input[type='submit'], body.m-body .submit-row a { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 700; }
+
+/* Collapsible sections ("Русский", "English", "Texnik sozlamalar"…): Django 5.2 paints the
+   <summary> in its own dark header colour with white text and beats the rules above on
+   specificity, so the bars came out as heavy indigo blocks. Pin the calm look here. */
+body.m-body fieldset.module.collapse details > summary,
+body.m-body fieldset.module.collapse details[open] > summary,
+body.m-body .inline-related.collapse details > summary {
+  background: var(--surface-2); color: var(--ink); border: 0; border-radius: 0;
+  padding: 0 22px; font-size: 18px; font-weight: 700; text-decoration: none;
+}
+body.m-body fieldset.module.collapse details > summary:hover { background: var(--accent-soft); }
+body.m-body fieldset.module.collapse details > summary .fieldset-heading,
+body.m-body fieldset.module.collapse details > summary h2 {
+  color: var(--ink); font: 700 18px var(--font-head); text-decoration: none; border: 0; background: none; padding: 0; margin: 0;
+}
+
+/* Tab strip on the price pages: services, check-up packages and price sections live together. */
+.m-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 22px; }
+body.m-body .m-tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; }
+body.m-body .m-tabs a:hover { background: var(--accent-soft); border-color: var(--accent); }
+body.m-body .m-tabs a.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Packages (Layt / Standart / Premium) are inline blocks: make each one read as its own card
+   with a clear title instead of tiny grey captions. */
+body.m-body .inline-related h3 { padding: 14px 22px; background: var(--accent-soft); color: var(--accent-strong); font: 700 17px var(--font-head); border-top: 1px solid var(--line); }
+body.m-body .inline-related h3 .inline_label { color: inherit; }
+body.m-body .inline-related fieldset.module { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+body.m-body .inline-related fieldset.module > h2.fieldset-heading,
+body.m-body .inline-related fieldset.module > h2 { padding: 12px 22px; background: var(--surface-2); color: var(--ink); font: 700 16px var(--font-head); border-bottom: 1px solid var(--line); }
+body.m-body .inline-related fieldset.module > .fieldset-heading { display: block; margin: 0; padding: 12px 22px; background: var(--surface-2); color: var(--ink); font: 700 16px var(--font-head); border: 0; border-bottom: 1px solid var(--line); }
