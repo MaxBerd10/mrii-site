@@ -596,6 +596,17 @@
   ]
  },
  {
+  "path": "/images/transition-medallion-v1.webp",
+  "kind": "image",
+  "group": "images",
+  "bytes": 290336,
+  "used_in": [
+   "components/FooterSection.tsx",
+   "components/ui/BrandEmblem.tsx",
+   "components/ui/motion-footer.tsx"
+  ]
+ },
+ {
   "path": "/videos/clinic-hero-poster.jpg",
   "kind": "image",
   "group": "videos",

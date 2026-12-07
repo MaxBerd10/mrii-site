@@ -5537,6 +5537,20 @@
   "kaa": "Joqarıǵa"
  },
  {
+  "key": "common.loadMore",
+  "uz": "Yana ko’rsatish",
+  "ru": "Показать ещё",
+  "en": "Show more",
+  "kaa": "Taǵı kórsetiw"
+ },
+ {
+  "key": "common.remaining",
+  "uz": "qoldi",
+  "ru": "осталось",
+  "en": "left",
+  "kaa": "qaldı"
+ },
+ {
   "key": "prices.eyebrow",
   "uz": "Klinika",
   "ru": "Клиника",
@@ -7638,10 +7652,10 @@
  },
  {
   "key": "doctorProfileUi.scienceTitle",
-  "uz": "Nashrlar dinamikasi",
-  "ru": "Динамика публикаций",
-  "en": "Publication momentum",
-  "kaa": "Basılımlar dinamikası"
+  "uz": "Ilmiy faoliyat",
+  "ru": "Научная деятельность",
+  "en": "Research activity",
+  "kaa": "Ilimiy iskerlik"
  },
  {
   "key": "doctorProfileUi.languages",

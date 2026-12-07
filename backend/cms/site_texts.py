@@ -17,6 +17,7 @@ SECTIONS = {
     'nav': ('Menyu', 'Hamma sahifa (tepada)'),
     'theme': ('Kun/tun rejimi tugmalari', 'Hamma sahifa'),
     'backToTop': ('«Yuqoriga» tugmasi', 'Hamma sahifa'),
+    'common': ('Umumiy yozuvlar («Yana ko‘rsatish» tugmasi)', 'Shifokorlar, Yangiliklar, Vakansiyalar (uzun ro‘yxatlar ostida)'),
     'assistant': ('Muxlisa AI yordamchi (chat)', 'Hamma sahifa (pastki burchak)'),
     'footer': ('Sayt pastki qismi va murojaat formasi', 'Hamma sahifa (pastda), Aloqa'),
     'hero': ('Birinchi ekran (sarlavha, tugmalar)', 'Bosh sahifa'),

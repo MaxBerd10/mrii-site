@@ -86,16 +86,14 @@ export default function VacanciesPage() {
   }
 
   useEffect(() => {
-    const fallback = getFallbackVacancies(lang)
-    if (lang === 'kaa') {
-      setVacancies(fallback)
-      return
-    }
-
     let cancelled = false
-    setVacancies(fallback)
+    // Built-in sample vacancies are only a stand-in while the admin can't be reached. Once it
+    // answers, its list is the truth — including an empty one (all closed or expired), which
+    // must show "no open vacancies", not the samples. The CMS has no Karakalpak text, so for
+    // `kaa` the server answers with the Uzbek entries.
+    setVacancies(getFallbackVacancies(lang))
     void fetchVacancies(lang).then((rows) => {
-      if (cancelled || !rows?.length) return
+      if (cancelled || !rows) return
       setVacancies(rows)
     })
     return () => {

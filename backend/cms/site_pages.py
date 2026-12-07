@@ -11,7 +11,7 @@ PAGES = [
         'title': 'Hamma sahifada ko‘rinadigan qismlar',
         'path': '/',
         'blurb': 'Saytning tepasi (menyu, telefon), pastki qismi, aloqa bo‘limi va chat yordamchi — har sahifada bir xil.',
-        'text_sections': ['topBar', 'nav', 'footer', 'contactCopy', 'footerNav', 'assistant', 'theme', 'backToTop'],
+        'text_sections': ['topBar', 'nav', 'footer', 'contactCopy', 'footerNav', 'assistant', 'theme', 'backToTop', 'common'],
         'asset_groups': [],
         'models': [('sitesettings', 'Aloqa ma’lumotlari', 'Telefon, Telegram, Instagram, pochta, xarita manzili', True)],
     },
