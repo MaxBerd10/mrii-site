@@ -25,6 +25,7 @@
   <ul class="m-rows m-rows--2">
     {% for t in mrii_tasks %}
       <li><a class="m-row" href="{{ t.url }}">
+        <span class="m-row__ico"><svg class="m-ico" aria-hidden="true"><use href="#i-{{ t.icon }}"></use></svg></span>
         <span class="m-row__text"><strong>{{ t.label }}</strong><small>{{ t.hint }}</small></span>
         <svg class="m-ico m-row__go" aria-hidden="true"><use href="#i-chev"></use></svg>
       </a></li>
@@ -37,11 +38,12 @@
 <section class="m-section">
   <ul class="m-rows">
   <li><a class="m-row" href="{% url 'admin:cms_pages' %}">
+    <span class="m-row__ico"><svg class="m-ico" aria-hidden="true"><use href="#i-map"></use></svg></span>
     <span class="m-row__text"><strong>Boshqa narsani o‘zgartirmoqchiman</strong><small>Saytning sahifasini tanlang — shu sahifadagi hamma narsa bir joyda</small></span>
     <svg class="m-ico m-row__go" aria-hidden="true"><use href="#i-chev"></use></svg>
   </a></li>
   <li><a class="m-row" href="{{ mrii_guide_url }}">
-    <svg class="m-ico" aria-hidden="true"><use href="#i-book"></use></svg>
+    <span class="m-row__ico"><svg class="m-ico" aria-hidden="true"><use href="#i-book"></use></svg></span>
     <span class="m-row__text"><strong>Qo‘llanma</strong><small>Biror narsa topilmadimi? «Nimani qayerdan o‘zgartiraman» jadvalini oching.</small></span>
     <svg class="m-ico m-row__go" aria-hidden="true"><use href="#i-chev"></use></svg>
   </a></li>

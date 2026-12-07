@@ -6,7 +6,7 @@
 {% block nav-breadcrumbs %}{% endblock %}
 {% block content %}
 <div class="m-login__card">
-  <div class="m-brand"><span class="m-brand__mark" aria-hidden="true">F</span><span><strong>FJSTI</strong><small>Sayt boshqaruvi</small></span></div>
+  <div class="m-brand"><span class="m-brand__mark" aria-hidden="true"><img src="{% static 'cms/logo.webp' %}" alt="" width="44" height="44"></span><span><strong>FJSTI</strong><small>Sayt boshqaruvi</small></span></div>
   <h1>Kirish</h1>
   <p class="m-login__hint">Saytdagi matn, narx va rasmlarni shu yerdan o‘zgartirasiz. Login va parolingizni kiriting.</p>
   {% if form.errors and not form.non_field_errors %}<p class="errornote">Login yoki parol noto‘g‘ri. Qayta urinib ko‘ring.</p>{% endif %}

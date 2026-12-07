@@ -89,7 +89,8 @@ class ResumeAccessTests(TestCase):
     def test_hr_inquiry_list_hides_non_career_leads(self):
         self.client.force_login(self.hr)
         html = self.client.get('/admin/cms/inquiry/').content.decode()
-        self.assertIn('T-CAREER', html)
+        self.assertIn('Ali Valiyev', html)
+        self.assertNotIn('Pat Ient', html)
         self.assertNotIn('T-BOOK', html)
 
     def test_staff_without_inquiry_permission_gets_403(self):

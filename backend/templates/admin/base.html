@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="{% block stylesheet %}{% static "admin/css/base.css" %}{% endblock %}">
 {% block dark-mode-vars %}{% endblock %}
 {% block extrastyle %}{% endblock %}
-<link rel="stylesheet" href="{% static 'cms/admin.css' %}?v=23">
+<link rel="stylesheet" href="{% static 'cms/admin.css' %}?v=27">
 {% block extrahead %}{% endblock %}
 {% block blockbots %}<meta name="robots" content="NONE,NOARCHIVE">{% endblock %}
 </head>
@@ -18,7 +18,7 @@
   {% if has_permission and not is_popup %}
   <aside class="m-side" id="m-side" aria-label="Asosiy menyu">
     <a class="m-brand" href="{% url 'admin:index' %}">
-      <span class="m-brand__mark" aria-hidden="true">F</span>
+      <span class="m-brand__mark" aria-hidden="true"><img src="{% static 'cms/logo.webp' %}" alt="" width="44" height="44"></span>
       <span><strong>FJSTI</strong><small>Sayt boshqaruvi</small></span>
     </a>
     <nav class="m-nav">
@@ -42,11 +42,14 @@
         {% endif %}
       {% endfor %}
     </nav>
-    <div class="m-side__foot">
-      <div>Kirgan: <strong>{{ user.get_short_name|default:user.get_username }}</strong></div>
-      <div class="m-side__links">
-        {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Parolni almashtirish</a>{% endif %}
-        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">Chiqish</button></form>
+    <div class="m-user">
+      <div class="m-user__who">
+        <span class="m-user__av" aria-hidden="true">{{ user.get_username|slice:":1" }}</span>
+        <span><strong>{{ user.get_short_name|default:user.get_username }}</strong><small>{% if user.is_superuser %}Bosh administrator{% else %}Sayt xodimi{% endif %}</small></span>
+      </div>
+      <div class="m-user__acts">
+        {% if user.has_usable_password %}<a class="m-user__btn" href="{% url 'admin:password_change' %}"><svg class="m-ico" aria-hidden="true"><use href="#i-key"></use></svg>Parol</a>{% endif %}
+        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit" class="m-user__btn m-user__btn--out"><svg class="m-ico" aria-hidden="true"><use href="#i-logout"></use></svg>Chiqish</button></form>
       </div>
     </div>
   </aside>

@@ -307,35 +307,35 @@ class MriiAdminSite(HubAdminMixin, AssetAdminMixin, AdminSite):
             status=models.Inquiry.Status.NEW, intent=models.Inquiry.Intent.CAREER,
         ).count()
 
-        def go(label, hint, url, model=None, perm=None):
+        def go(label, hint, url, model=None, perm=None, icon='chev'):
             if model is not None and not self._can(request, model):
                 return None
             if perm and not request.user.has_perm(perm):
                 return None
-            return {'label': label, 'hint': hint, 'url': url}
+            return {'label': label, 'hint': hint, 'url': url, 'icon': icon}
 
         def add_url(name):
             return reverse(f'admin:cms_{name}_add')
 
         if hr:
             tasks = [t for t in (
-                go('Yangi arizalarni ko‘rish', 'Rezyume, telefon, holatni belgilash', reverse('admin:cms_inquiry_changelist'), models.Inquiry),
-                go('Vakansiya qo‘yish', 'Yangi lavozim e’lon qilish', add_url('vacancy'), models.Vacancy),
-                go('Vakansiyalar ro‘yxati', 'Tahrirlash yoki yashirish', reverse('admin:cms_vacancy_changelist'), models.Vacancy),
+                go('Yangi arizalarni ko‘rish', 'Rezyume, telefon, holatni belgilash', reverse('admin:cms_inquiry_changelist'), models.Inquiry, icon='inbox'),
+                go('Vakansiya qo‘yish', 'Yangi lavozim e’lon qilish', add_url('vacancy'), models.Vacancy, icon='plus'),
+                go('Vakansiyalar ro‘yxati', 'Tahrirlash yoki yashirish', reverse('admin:cms_vacancy_changelist'), models.Vacancy, icon='briefcase'),
             ) if t]
             attention = {'count': new_career, 'label': 'yangi ariza', 'url': reverse('admin:cms_inquiry_changelist')}
         else:
             tasks = [t for t in (
                 go('Telefon yoki manzilni o‘zgartirish', 'Telefon, Telegram, pochta, xarita — butun saytda almashadi',
-                   self._model_urls('sitesettings', True)[1], models.SiteSettings),
-                go('Narxni o‘zgartirish', 'Xizmat narxlari jadvali', reverse('admin:cms_priceitem_changelist'), models.PriceItem),
-                go('Yangilik qo‘shish', 'Sarlavha, matn, muqova rasmi', add_url('newsarticle'), models.NewsArticle),
-                go('Shifokor qo‘shish yoki tahrirlash', 'Ism, lavozim, toifa, ish tarixi, foto', reverse('admin:cms_doctor_changelist'), models.Doctor),
+                   self._model_urls('sitesettings', True)[1], models.SiteSettings, icon='phone'),
+                go('Narxni o‘zgartirish', 'Xizmat narxlari jadvali', reverse('admin:cms_priceitem_changelist'), models.PriceItem, icon='price'),
+                go('Yangilik qo‘shish', 'Sarlavha, matn, muqova rasmi', add_url('newsarticle'), models.NewsArticle, icon='news'),
+                go('Shifokor qo‘shish yoki tahrirlash', 'Ism, lavozim, toifa, ish tarixi, foto', reverse('admin:cms_doctor_changelist'), models.Doctor, icon='doctor'),
                 go('Bemor sharhlarini tekshirish', 'Yangi sharhlarni saytda ko‘rsatish yoki rad etish',
-                   reverse('admin:cms_doctorreview_changelist') + '?is_approved__exact=0', models.DoctorReview),
-                go('Rasm yoki videoni almashtirish', 'Saytdagi tayyor rasm va videolar', reverse('admin:cms_assets'), models.AssetOverride),
-                go('Saytdagi yozuvni o‘zgartirish', 'Qidiruv orqali istalgan matnni toping', reverse('admin:cms_texts'), models.TextOverride),
-                go('Vakansiya qo‘yish', 'Yangi lavozim e’lon qilish', add_url('vacancy'), models.Vacancy),
+                   reverse('admin:cms_doctorreview_changelist') + '?is_approved__exact=0', models.DoctorReview, icon='check'),
+                go('Rasm yoki videoni almashtirish', 'Saytdagi tayyor rasm va videolar', reverse('admin:cms_assets'), models.AssetOverride, icon='image'),
+                go('Saytdagi yozuvni o‘zgartirish', 'Qidiruv orqali istalgan matnni toping', reverse('admin:cms_texts'), models.TextOverride, icon='text'),
+                go('Vakansiya qo‘yish', 'Yangi lavozim e’lon qilish', add_url('vacancy'), models.Vacancy, icon='briefcase'),
             ) if t]
             attention = {'count': new_leads, 'label': 'yangi murojaat', 'url': reverse('admin:cms_inquiry_changelist')} \
                 if self._can(request, models.Inquiry) else None
