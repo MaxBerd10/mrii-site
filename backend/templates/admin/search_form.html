@@ -1,0 +1,13 @@
+{% load i18n static %}
+{% if cl.search_fields %}
+<div id="toolbar"><form id="changelist-search" method="get" role="search">
+  <label class="m-sfield" for="searchbar">
+    <svg class="m-ico" aria-hidden="true"><use href="#i-search"></use></svg>
+    <input type="search" name="{{ search_var }}" value="{{ cl.query }}" id="searchbar" placeholder="Shu ro‘yxatdan qidirish…" autocomplete="off">
+  </label>
+  <button type="submit" class="m-btn">Qidirish</button>
+  {% if cl.query %}<a class="m-btn m-btn--ghost" href="?{% if cl.is_popup %}{{ is_popup_var }}=1{% endif %}">Tozalash</a>{% endif %}
+  {% if show_result_count %}<span class="m-count">{% if cl.query %}Topildi: <strong>{{ cl.result_count }}</strong>{% else %}Jami: <strong>{{ cl.result_count }}</strong>{% endif %}</span>{% endif %}
+  {% for pair in cl.params.items %}{% if pair.0 != search_var %}<input type="hidden" name="{{ pair.0 }}" value="{{ pair.1 }}">{% endif %}{% endfor %}
+</form></div>
+{% endif %}

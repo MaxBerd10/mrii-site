@@ -1,0 +1,17 @@
+{% load admin_list %}
+{% load i18n %}
+<p class="paginator">
+{% if pagination_required %}
+{% for i in page_range %}
+    {% paginator_number cl i %}
+{% endfor %}
+{% endif %}
+<span class="paginator__count">Jami: {{ cl.result_count }}</span>
+{% if show_all_url %}<a href="{{ show_all_url }}" class="showall">Hammasini bir sahifada ko‘rsatish</a>{% endif %}
+</p>
+{% if cl.formset and cl.result_count %}
+<div class="m-savebar">
+  <span>Jadvalda biror narsani o‘zgartirgan bo‘lsangiz, «Saqlash» tugmasini bosing →</span>
+  <input type="submit" name="_save" class="default" value="Saqlash">
+</div>
+{% endif %}

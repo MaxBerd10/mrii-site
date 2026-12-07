@@ -1,0 +1,22 @@
+{% load i18n %}
+<div class="actions">
+  {% block actions %}
+    {% block actions-form %}
+    <span class="actions__label">Belgilanganlar bilan:</span>
+    {% for field in action_form %}{% if field.label %}<label class="actions__pick">{{ field }}</label>{% else %}{{ field }}{% endif %}{% endfor %}
+    {% endblock %}
+    {% block actions-submit %}
+    <button type="submit" class="button" name="index" value="{{ action_index|default:0 }}">Bajarish</button>
+    {% endblock %}
+    {% block actions-counter %}
+    {% if actions_selection_counter %}
+        <span class="action-counter" data-actions-icnt="{{ cl.result_list|length }}">{{ selection_note }}</span>
+        {% if cl.result_count != cl.result_list|length %}
+        <span class="all hidden">{{ selection_note_all }}</span>
+        <span class="question hidden"><a role="button" href="#">Hamma {{ cl.result_count }} tasini belgilash</a></span>
+        <span class="clear hidden"><a role="button" href="#">Belgilarni olib tashlash</a></span>
+        {% endif %}
+    {% endif %}
+    {% endblock %}
+  {% endblock %}
+</div>

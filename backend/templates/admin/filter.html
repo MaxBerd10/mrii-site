@@ -1,0 +1,17 @@
+{% if choices|length > 8 %}
+<div class="m-fgroup" data-filter-title="{{ title }}">
+  <label class="m-fgroup__t" for="m-f-{{ forloop.counter }}-{{ title|slugify }}">{{ title }}:</label>
+  <select class="m-fselect" id="m-f-{{ forloop.counter }}-{{ title|slugify }}" onchange="if (this.value) window.location.href = this.value">
+  {% for choice in choices %}<option value="{{ choice.query_string|iriencode }}"{% if choice.selected %} selected{% endif %}>{{ choice.display }}</option>{% endfor %}
+  </select>
+</div>
+{% else %}
+<div class="m-fgroup" data-filter-title="{{ title }}">
+  <span class="m-fgroup__t">{{ title }}:</span>
+  <ul>
+  {% for choice in choices %}
+    <li{% if choice.selected %} class="selected"{% endif %}><a href="{{ choice.query_string|iriencode }}">{{ choice.display }}</a></li>
+  {% endfor %}
+  </ul>
+</div>
+{% endif %}

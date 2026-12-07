@@ -38,28 +38,41 @@
 
 {% block coltype %}{% endblock %}
 
-{% block content_title %}
-  <h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>
-{% endblock %}
+{% block content_title %}{% endblock %}
 
 {% block content %}
   <div id="content-main">
-    {% block object-tools %}
+    <header class="m-pagehead">
+      <h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>
+      {% block object-tools %}
         <ul class="object-tools">
           {% block object-tools-items %}
             {% change_list_object_tools %}
           {% endblock %}
         </ul>
-    {% endblock %}
+      {% endblock %}
+    </header>
     {% if cl.formset and cl.formset.errors %}
         <p class="errornote">
         {% blocktranslate count counter=cl.formset.total_error_count %}Iltimos, xatoni tuzating.{% plural %}Iltimos, xatolarni tuzating.{% endblocktranslate %}
         </p>
         {{ cl.formset.non_form_errors }}
     {% endif %}
-    <div class="module" id="changelist">
+    <div class="module{% if cl.has_filters %} filtered{% endif %}" id="changelist">
       <div class="changelist-form-container">
         {% block search %}{% search_form cl %}{% endblock %}
+        {% block filters %}
+          {% if cl.has_filters %}
+            <details class="m-fwrap" open{% if cl.has_active_filters %} data-active="1"{% endif %}>
+              <summary>Saralash{% if cl.has_active_filters %} <em>(yoqilgan)</em>{% endif %}</summary>
+              <nav id="m-filters" class="m-filters" aria-label="Saralash">
+                {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+                {% if cl.has_active_filters %}<a class="m-filters__clear" href="{{ cl.clear_all_filters_qs }}">&#10006; Saralashni olib tashlash</a>{% endif %}
+              </nav>
+            </details>
+            <script>(function () { var d = document.currentScript.previousElementSibling; if (d && window.innerWidth < 700 && !d.dataset.active) d.removeAttribute('open') })()</script>
+          {% endif %}
+        {% endblock %}
 
         <form id="changelist-form" method="post"{% if cl.formset and cl.formset.is_multipart %} enctype="multipart/form-data"{% endif %} novalidate>{% csrf_token %}
         {% if cl.formset %}
@@ -68,7 +81,14 @@
 
         {% block result_list %}
           {% if action_form and actions_on_top and cl.show_admin_actions %}{% admin_actions %}{% endif %}
-          {% result_list cl %}
+          {% if cl.result_count == 0 %}
+            <div class="m-empty">
+              <strong>{% if cl.query or cl.has_active_filters %}Hech narsa topilmadi{% else %}Hozircha bu yerda hech narsa yo‘q{% endif %}</strong>
+              <span>{% if cl.query or cl.has_active_filters %}Boshqa so‘z bilan qidirib ko‘ring yoki saralashni olib tashlang.{% elif has_add_permission %}Yuqoridagi yashil tugma orqali birinchisini qo‘shing.{% endif %}</span>
+            </div>
+          {% else %}
+            {% result_list cl %}
+          {% endif %}
           {% if action_form and actions_on_bottom and cl.show_admin_actions %}{% admin_actions %}{% endif %}
         {% endblock %}
         {% block pagination %}{% pagination cl %}{% endblock %}

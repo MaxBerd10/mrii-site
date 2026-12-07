@@ -742,16 +742,19 @@ class InquiryAdmin(admin.ModelAdmin):
             qs = qs.filter(intent=models.Inquiry.Intent.CAREER)
         return qs
 
+    # Who wrote, how to reach them, what they want, what we did about it — in the order a
+    # person reads it. The long technical request number is left out of the table (it is in the
+    # record, and the search box finds it) so the columns fit on screen.
     list_display = (
-        'request_id',
-        'intent',
         'name',
         'phone',
+        'intent',
         'status',
-        'has_advice_display',
+        'answer_state',
         'resume_link',
-        'created_at',
+        'created_day',
     )
+    list_display_links = ('name',)
     list_filter = ('intent', 'status', 'created_at')
     search_fields = (
         'request_id',
@@ -784,7 +787,6 @@ class InquiryAdmin(admin.ModelAdmin):
         'created_at',
         'updated_at',
     )
-    date_hierarchy = 'created_at'
     ordering = ('-created_at',)
     fieldsets = (
         ('Holat va javob', {
@@ -810,9 +812,17 @@ class InquiryAdmin(admin.ModelAdmin):
         ('Meta', {'fields': ('lang', 'source_path', 'created_at', 'updated_at')}),
     )
 
-    @admin.display(boolean=True, description='Javob')
-    def has_advice_display(self, obj):
-        return bool((obj.advice or '').strip())
+    @admin.display(description='Javob', ordering='advice')
+    def answer_state(self, obj):
+        if (obj.advice or '').strip():
+            return format_html('<span class="m-badge m-badge--ok">Javob berilgan</span>')
+        return format_html('<span class="m-badge m-badge--wait">Javob kutilmoqda</span>')
+
+    @admin.display(description='Kelgan sana', ordering='created_at')
+    def created_day(self, obj):
+        from django.utils import timezone
+
+        return timezone.localtime(obj.created_at).strftime('%d.%m.%Y %H:%M')
 
     @admin.display(description='Rezyume')
     def resume_link(self, obj):

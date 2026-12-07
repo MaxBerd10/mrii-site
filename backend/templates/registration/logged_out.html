@@ -1,16 +1,15 @@
 {% extends "admin/base_site.html" %}
-{% load i18n %}
 
-{% block bodyclass %}{{ block.super }} login{% endblock %}
-{% block nav-sidebar %}{% endblock %}
-{% block usertools %}{% endblock %}
+{% block bodyclass %}{{ block.super }} m-login{% endblock %}
 {% block breadcrumbs %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
 {% block content_title %}{% endblock %}
 
 {% block content %}
-<div class="mrii-logged-out">
-  <h2 style="margin:0 0 8px;font-family:DM Sans,system-ui,sans-serif;">Tizimdan chiqdingiz</h2>
-  <p>FJSTI CMS dan muvaffaqiyatli chiqdingiz.</p>
-  <p><a href="{% url 'admin:login' %}">Qayta kirish</a></p>
+<div class="m-login__card">
+  <div class="m-brand"><span class="m-brand__mark" aria-hidden="true">F</span><span><strong>FJSTI</strong><small>Sayt boshqaruvi</small></span></div>
+  <h1>Siz tizimdan chiqdingiz</h1>
+  <p class="m-login__hint">Boshqa odam kirishi uchun hammasi yopildi. Qayta ishlamoqchi bo‘lsangiz, pastdagi tugmani bosing.</p>
+  <a class="m-btn" style="width:100%" href="{% url 'admin:login' %}">Qayta kirish</a>
 </div>
 {% endblock %}

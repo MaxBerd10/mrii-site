@@ -1,0 +1,51 @@
+{% extends "admin/base_site.html" %}
+{% load i18n l10n admin_urls static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    {{ media }}
+    <script src="{% static 'admin/js/cancel.js' %}" async></script>
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} app-{{ opts.app_label }} model-{{ opts.model_name }} delete-confirmation delete-selected-confirmation{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">Bosh sahifa</a>
+&rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+&rsaquo; Belgilanganlarni o‘chirish
+</div>
+{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="m-confirm">
+{% if perms_lacking %}
+  <h1>Belgilanganlarni o‘chirishga ruxsatingiz yo‘q</h1>
+  <p class="m-confirm__lead">Belgilangan yozuvlar bilan bog‘liq ma’lumotlarni o‘chirishga sizda ruxsat yo‘q. Mas’ul odamga murojaat qiling.</p>
+  <a class="m-btn m-btn--ghost cancel-link" href="#">Orqaga qaytish</a>
+{% elif protected %}
+  <h1>Belgilanganlarni hozir o‘chirib bo‘lmaydi</h1>
+  <p class="m-confirm__lead">Ulardan ba’zilari boshqa ma’lumotlar bilan bog‘langan. Saytdan yashirmoqchi bo‘lsangiz, yozuvni ochib «Faol» belgisini oling.</p>
+  <a class="m-btn m-btn--ghost cancel-link" href="#">Orqaga qaytish</a>
+{% else %}
+  <h1>O‘chirishni tasdiqlang</h1>
+  <p class="m-confirm__lead">Belgilangan <strong>{{ queryset|length }} ta</strong> yozuvni o‘chirmoqchimisiz?</p>
+  <p class="m-confirm__warn"><strong>Bu amalni qaytarib bo‘lmaydi.</strong></p>
+  <details class="m-confirm__more">
+    <summary>Nimalar o‘chadi? (ko‘rish)</summary>
+    {% for deletable_object in deletable_objects %}<ul>{{ deletable_object|unordered_list }}</ul>{% endfor %}
+  </details>
+  <form method="post">{% csrf_token %}
+    {% for obj in queryset %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ obj.pk|unlocalize }}">{% endfor %}
+    <input type="hidden" name="action" value="delete_selected">
+    <input type="hidden" name="post" value="yes">
+    <div class="m-confirm__acts">
+      <a href="#" class="m-btn m-btn--ghost cancel-link">Yo‘q, orqaga qaytish</a>
+      <input type="submit" class="m-btn--danger" value="Ha, {{ queryset|length }} tasini o‘chirish">
+    </div>
+  </form>
+{% endif %}
+</div>
+{% endblock %}

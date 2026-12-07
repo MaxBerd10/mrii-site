@@ -1,0 +1,52 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    {{ media }}
+    <script src="{% static 'admin/js/cancel.js' %}" async></script>
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} app-{{ opts.app_label }} model-{{ opts.model_name }} delete-confirmation{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">Bosh sahifa</a>
+&rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+&rsaquo; <a href="{% url opts|admin_urlname:'change' object.pk|admin_urlquote %}">{{ object|truncatewords:"18" }}</a>
+&rsaquo; O‘chirish
+</div>
+{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="m-confirm">
+{% if perms_lacking %}
+  <h1>Bu yozuvni o‘chirishga ruxsatingiz yo‘q</h1>
+  <p class="m-confirm__lead">«{{ object }}» bilan bog‘liq boshqa ma’lumotlar bor, ularni o‘chirishga sizda ruxsat yo‘q. Mas’ul odamga murojaat qiling.</p>
+  <a class="m-btn m-btn--ghost cancel-link" href="#">Orqaga qaytish</a>
+{% elif protected %}
+  <h1>Bu yozuvni hozir o‘chirib bo‘lmaydi</h1>
+  <p class="m-confirm__lead">«{{ object }}» boshqa ma’lumotlar bilan bog‘langan, shuning uchun o‘chirilmaydi. Saytdan yashirmoqchi bo‘lsangiz, yozuvni ochib «Faol» (yoki «Saytda ko‘rsatilsin») belgisini oling.</p>
+  <a class="m-btn m-btn--ghost cancel-link" href="#">Orqaga qaytish</a>
+{% else %}
+  <h1>O‘chirishni tasdiqlang</h1>
+  <p class="m-confirm__lead">Haqiqatan ham <strong>«{{ object }}»</strong> ni o‘chirmoqchimisiz?</p>
+  <p class="m-confirm__warn"><strong>Bu amalni qaytarib bo‘lmaydi.</strong> Faqat saytdan yashirmoqchi bo‘lsangiz, o‘chirmang: yozuvni ochib «Faol» (yoki «Saytda ko‘rsatilsin») belgisini oling — ma’lumot saqlanib qoladi.</p>
+  <details class="m-confirm__more">
+    <summary>Nimalar o‘chadi? (ko‘rish)</summary>
+    <ul id="deleted-objects">{{ deleted_objects|unordered_list }}</ul>
+  </details>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="post" value="yes">
+    {% if is_popup %}<input type="hidden" name="{{ is_popup_var }}" value="1">{% endif %}
+    {% if to_field %}<input type="hidden" name="{{ to_field_var }}" value="{{ to_field }}">{% endif %}
+    <div class="m-confirm__acts">
+      <a href="#" class="m-btn m-btn--ghost cancel-link">Yo‘q, orqaga qaytish</a>
+      <input type="submit" class="m-btn--danger" value="Ha, o‘chirish">
+    </div>
+  </form>
+{% endif %}
+</div>
+{% endblock content %}

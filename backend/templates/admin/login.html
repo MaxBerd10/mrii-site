@@ -13,8 +13,15 @@
   {% for error in form.non_field_errors %}<p class="errornote">{{ error }}</p>{% endfor %}
   <form action="{{ app_path }}" method="post" id="login-form">{% csrf_token %}
     <div class="form-row">{{ form.username.errors }}<label for="{{ form.username.id_for_label }}">Login</label>{{ form.username }}</div>
-    <div class="form-row">{{ form.password.errors }}<label for="{{ form.password.id_for_label }}">Parol</label>{{ form.password }}<input type="hidden" name="next" value="{{ next }}"></div>
+    <div class="form-row">{{ form.password.errors }}<label for="{{ form.password.id_for_label }}">Parol</label>{{ form.password }}<input type="hidden" name="next" value="{{ next }}">
+      <label class="m-login__show"><input type="checkbox" id="m-show-pass"> Parolni ko‘rsatish</label></div>
     <input type="submit" value="Kirish">
   </form>
 </div>
+<script>
+  (function () {
+    var box = document.getElementById('m-show-pass'), pw = document.getElementById('{{ form.password.id_for_label }}')
+    if (box && pw) box.addEventListener('change', function () { pw.type = box.checked ? 'text' : 'password' })
+  })()
+</script>
 {% endblock %}
