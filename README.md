@@ -36,7 +36,7 @@ Preview: http://127.0.0.1:8443
 docker compose -p mrii up -d --build
 ```
 
-- Admin: http://127.0.0.1:8001/admin/ (`admin` / `admin123`)
+- Admin: http://127.0.0.1:8001/admin/ (create your own admin user with `docker compose -p mrii exec web python manage.py createsuperuser`)
 - API: http://127.0.0.1:8001/api/home/?lang=uz
 
 ### 3. Backend (venv, Docker’siz)
